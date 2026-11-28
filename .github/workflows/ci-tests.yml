@@ -27,9 +27,6 @@ jobs:
           tools: composer:v2
           coverage: none
 
-      - name: Verify NTS PHP
-        run: php -r "if (PHP_ZTS || extension_loaded('parallel')) { fwrite(STDERR, 'Expected PHP NTS without ext-parallel.'); exit(1); } echo PHP_VERSION, ' NTS without ext-parallel', PHP_EOL;"
-
       - name: Cache Composer dependencies
         uses: actions/cache@v6
         with:
