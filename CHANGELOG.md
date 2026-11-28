@@ -2,14 +2,14 @@
 
 ## [Unreleased]
 
-Planned for 2.0.0.
+## [2.0.0] - 2026-11-28
 
 ### Added
 
 - Provide an extensible scheduler under `Slothsoft\Cron\Work`. Custom jobs extend `AbstractWorkThread` and use `WorkManager` to queue work in phases and stream logs.
 - Run jobs in a bounded native worker pool on PHP CLI with Zend Thread Safety and `ext-parallel`. Run jobs serially on other PHP configurations while streaming the same log messages.
 - Let jobs pass large batches by ID through files that any worker in the run can read. Clean up remaining batch files when the work stream closes.
-- Use PHP 8.2 ZTS with `ext-parallel` for DDEV CLI development and PHPStan analysis. Test PHP 8.2 through 8.5 with lowest and stable Composer dependencies on Linux and Windows. Run serial fallback checks through a separate Jenkinsfile.
+- Use PHP 8.2 ZTS with `ext-parallel` for DDEV CLI development and PHPStan analysis. Test PHP 8.2 through 8.5 with lowest and stable Composer dependencies on Linux and Windows. Jenkins checks native workers with the ZTS Farah images, and GitHub Actions checks the serial fallback on NTS PHP.
 
 ### Changed
 
@@ -89,7 +89,8 @@ Planned for 2.0.0.
 - First tagged release of `slothsoft/cron`, a Farah module for PHP 7.2 with an XML instructions schema and a `/run` asset that streams job logs.
 - Include workers for file downloads, PHP commands, comics and manga, and RSS and podcast feeds.
 
-[Unreleased]: https://github.com/Faulo/slothsoft-cron/compare/1.0.7...HEAD
+[Unreleased]: https://github.com/Faulo/slothsoft-cron/compare/2.0.0...HEAD
+[2.0.0]: https://github.com/Faulo/slothsoft-cron/compare/1.0.7...2.0.0
 [1.0.7]: https://github.com/Faulo/slothsoft-cron/compare/1.0.6...1.0.7
 [1.0.6]: https://github.com/Faulo/slothsoft-cron/compare/1.0.5...1.0.6
 [1.0.5]: https://github.com/Faulo/slothsoft-cron/compare/1.0.4...1.0.5

@@ -14,6 +14,15 @@ def report(def body) {
     junit(testResults: '.reports/*.xml', allowEmptyResults: true)
 }
 
+def withZtsFarah(def version, def body) {
+    def image = docker.image("faulo/farah:${version}")
+    image.pull()
+    image.inside {
+        exec 'php -r "if (!PHP_ZTS || !extension_loaded(\'parallel\')) { fwrite(STDERR, \'Expected PHP ZTS with ext-parallel.\'); exit(1); } echo PHP_VERSION, \' ZTS with ext-parallel\', PHP_EOL;"'
+        body()
+    }
+}
+
 def runComposerTest(def version, def variant) {
 	unstable {
         exec "composer update --no-interaction --no-progress --prefer-${variant}"
@@ -52,8 +61,8 @@ pipeline {
 			steps {
                 script {
                     report {
-                        docker.image("faulo/farah:8.2").inside {
-                            runLinter();
+                        withZtsFarah('8.2') {
+                            runLinter()
                         }
                     }
                 }
@@ -84,7 +93,7 @@ pipeline {
 										node(label) {
 											ws("${WORKSPACE}/${workspace}") {
                                                 report {
-                                                    docker.image("faulo/farah:${version}").inside {
+                                                    withZtsFarah(version) {
                                                         runComposerTest(version, variant)
                                                     }
                                                 }

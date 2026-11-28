@@ -24,7 +24,7 @@ Every worker in the run can open these files, and Cron removes remaining batches
 
 `ddev start` builds a PHP 8.2 ZTS CLI with `ext-parallel`. The regular DDEV Composer, PHPUnit, and PHPStan commands use that CLI. DDEV's managed PHP-FPM service handles HTTP requests, which use the serial scheduler.
 
-The [main Jenkinsfile](.jenkins/Jenkinsfile.groovy) checks the native scheduler on Linux and Windows with PHP 8.2 through 8.5. The [fallback Jenkinsfile](.jenkins/Jenkinsfile-nts.groovy) uses the same PHP version matrix with NTS builds and also checks a Linux PHP 8.2 ZTS CLI that has no `ext-parallel` installed.
+The [Jenkins pipeline](.jenkins/Jenkinsfile.groovy) checks the native scheduler on Linux and Windows with the PHP 8.2 through 8.5 ZTS Farah images and `ext-parallel`. [GitHub Actions](.github/workflows/ci-tests.yml) checks the serial fallback with NTS PHP on Ubuntu (x64 and ARM64) and Windows. Both pipelines test the lowest and stable Composer dependencies.
 
 ### Native backend comparison
 

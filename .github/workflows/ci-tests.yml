@@ -19,11 +19,16 @@ jobs:
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
+        env:
+          phpts: nts
         with:
           php-version: ${{ matrix.php }}
           extensions: ${{ matrix.extensions }}
           tools: composer:v2
           coverage: none
+
+      - name: Verify NTS PHP
+        run: php -r "if (PHP_ZTS || extension_loaded('parallel')) { fwrite(STDERR, 'Expected PHP NTS without ext-parallel.'); exit(1); } echo PHP_VERSION, ' NTS without ext-parallel', PHP_EOL;"
 
       - name: Cache Composer dependencies
         uses: actions/cache@v6
