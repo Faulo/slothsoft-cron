@@ -8,6 +8,8 @@ Cron Module
 
 A Farah module that handles cronjobs.
 
+The `/run` asset streams UTF-8 plain-text logs over HTTP as the jobs run. Set `ref` to the instructions asset to execute. The response filename uses the lowercase ASCII slug of the fully qualified Farah URL and ends in `.txt`. For example, `ref=../example-cron` returns `farah-slothsoft-cron-example-cron.txt`.
+
 ## Work scheduler
 
 Extend `Slothsoft\Cron\Work\AbstractWorkThread` and implement `work()` to define a job.

@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-11-29
+
+### Changed
+
+- Name the `/run` log from the lowercase ASCII slug of the fully qualified Farah URL resolved from `ref`, with a `.txt` extension.
+
+### Fixed
+
+- Stream `/run` logs through Farah as jobs run, with response compression and length buffering disabled.
+
 ## [2.0.0] - 2026-11-28
 
 ### Added
@@ -89,7 +99,8 @@
 - First tagged release of `slothsoft/cron`, a Farah module for PHP 7.2 with an XML instructions schema and a `/run` asset that streams job logs.
 - Include workers for file downloads, PHP commands, comics and manga, and RSS and podcast feeds.
 
-[Unreleased]: https://github.com/Faulo/slothsoft-cron/compare/2.0.0...HEAD
+[Unreleased]: https://github.com/Faulo/slothsoft-cron/compare/2.0.1...HEAD
+[2.0.1]: https://github.com/Faulo/slothsoft-cron/compare/2.0.0...2.0.1
 [2.0.0]: https://github.com/Faulo/slothsoft-cron/compare/1.0.7...2.0.0
 [1.0.7]: https://github.com/Faulo/slothsoft-cron/compare/1.0.6...1.0.7
 [1.0.6]: https://github.com/Faulo/slothsoft-cron/compare/1.0.5...1.0.6
