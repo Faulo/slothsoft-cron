@@ -4,6 +4,8 @@ declare(strict_types = 1);
 namespace Slothsoft\Cron\Work;
 
 use RuntimeException;
+use Slothsoft\Farah\FarahUrl\FarahUrl;
+use Slothsoft\Farah\Module\Module;
 
 final class SchedulerProbe extends AbstractWorkThread {
     private static ?string $workerId = null;
@@ -17,6 +19,10 @@ final class SchedulerProbe extends AbstractWorkThread {
                 break;
             case 'child':
                 $this->thenDo(self::class, ['action' => 'grandchild']);
+                break;
+            case 'resolve asset':
+                $asset = Module::resolveToAsset(FarahUrl::createFromReference($this->getOption('ref')));
+                $this->log((string) $asset->createUrl());
                 break;
             case 'fail':
                 throw new RuntimeException('intentional job error');

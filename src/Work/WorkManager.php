@@ -19,7 +19,7 @@ class WorkManager implements ChunkWriterInterface {
     /** @var list<WorkInstruction> */
     private array $pending = [];
     
-    public function __construct(int $treadCount) {
+    public function __construct(int $treadCount, private readonly bool $parallel = true) {
         if ($treadCount < 1) {
             throw new InvalidArgumentException('The worker count must be positive.');
         }
@@ -56,7 +56,7 @@ class WorkManager implements ChunkWriterInterface {
                 }
                 
                 $batches ??= WorkBatchStore::create();
-                $pool ??= WorkPool::isAvailable() ? new WorkPool($this->workerCount, $batches->directory) : null;
+                $pool ??= ($this->parallel && WorkPool::isAvailable()) ? new WorkPool($this->workerCount, $batches->directory) : null;
                 $chunks = $pool === null ? self::runInline($queue, $batches) : $pool->runPhase($queue);
                 foreach ($chunks as $chunk) {
                     yield $chunk;

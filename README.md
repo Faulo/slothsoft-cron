@@ -19,6 +19,7 @@ Consume `toChunks()` to stream job logs.
 
 Cron uses native workers on PHP CLI with Zend Thread Safety and `ext-parallel` enabled.
 Other PHP configurations execute jobs serially and stream the same log messages.
+Use `new WorkManager(1, parallel: false)` to run jobs serially in the calling PHP runtime, where they can access state such as Farah modules registered by the caller.
 Use scalar values and arrays for portable work options. Use `writeBatch()` and `readBatch()` to pass large row batches by ID.
 Every worker in the run can open these files, and Cron removes remaining batches when the stream closes.
 

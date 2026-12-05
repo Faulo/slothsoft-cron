@@ -4,6 +4,7 @@ declare(strict_types = 1);
 namespace Slothsoft\Cron\Work;
 
 use PHPUnit\Framework\TestCase;
+use Slothsoft\Farah\Module\Module;
 
 final class WorkManagerTest extends TestCase {
     public function testOneWorkerDrainsRecursiveJobsBeforeTheBarrier(): void {
@@ -16,6 +17,30 @@ final class WorkManagerTest extends TestCase {
         $chunks = iterator_to_array($manager->toChunks(), false);
         self::assertCount(5, $chunks);
         foreach (['parent', 'sibling', 'child', 'grandchild', 'next phase'] as $index => $expected) {
+            self::assertStringContainsString(': ' . $expected . ' ', $chunks[$index]);
+        }
+    }
+    
+    /**
+     * @requires extension parallel
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
+    public function testOptingOutRunsEveryPhaseWithTheCallingRuntimeModuleRegistry(): void {
+        Module::registerWithXmlManifestAndDefaultAssets('slothsoft@cron-inline-test', dirname(__DIR__, 2) . '/assets');
+        $reference = 'farah://slothsoft@cron-inline-test/example-cron';
+        $resolve = ['action' => 'resolve asset', 'ref' => $reference];
+        
+        $manager = new WorkManager(1, parallel: false);
+        $manager->thenDo(SchedulerProbe::class, ['action' => 'parent'])
+            ->thenDo(SchedulerProbe::class, $resolve)
+            ->thenWait()
+            ->thenDo(SchedulerProbe::class, $resolve);
+        
+        $chunks = iterator_to_array($manager->toChunks(), false);
+        $expectedLogs = ['parent', 'resolve asset', $reference, 'child', 'grandchild', 'resolve asset', $reference];
+        self::assertCount(count($expectedLogs), $chunks, implode('', $chunks));
+        foreach ($expectedLogs as $index => $expected) {
             self::assertStringContainsString(': ' . $expected . ' ', $chunks[$index]);
         }
     }

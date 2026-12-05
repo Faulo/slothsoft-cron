@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-06
+
+### Added
+
+- Let callers pass `parallel: false` to `WorkManager` to run jobs in the calling PHP runtime even when native workers are available.
+
 ## [2.0.1] - 2026-11-29
 
 ### Changed
@@ -99,7 +105,8 @@
 - First tagged release of `slothsoft/cron`, a Farah module for PHP 7.2 with an XML instructions schema and a `/run` asset that streams job logs.
 - Include workers for file downloads, PHP commands, comics and manga, and RSS and podcast feeds.
 
-[Unreleased]: https://github.com/Faulo/slothsoft-cron/compare/2.0.1...HEAD
+[Unreleased]: https://github.com/Faulo/slothsoft-cron/compare/2.1.0...HEAD
+[2.1.0]: https://github.com/Faulo/slothsoft-cron/compare/2.0.1...2.1.0
 [2.0.1]: https://github.com/Faulo/slothsoft-cron/compare/2.0.0...2.0.1
 [2.0.0]: https://github.com/Faulo/slothsoft-cron/compare/1.0.7...2.0.0
 [1.0.7]: https://github.com/Faulo/slothsoft-cron/compare/1.0.6...1.0.7
