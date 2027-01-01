@@ -8,7 +8,11 @@ Cron Module
 
 A Farah module that handles cronjobs.
 
+Cron requires PHP 8.2 or newer in the 8.x series, Slothsoft Core `^1.17.5` and Farah `^2.1.0`.
+
 The `/run` asset streams UTF-8 plain-text logs over HTTP as the jobs run. Set `ref` to the instructions asset to execute. The response filename uses the lowercase ASCII slug of the fully qualified Farah URL and ends in `.txt`. For example, `ref=../example-cron` returns `farah-slothsoft-cron-example-cron.txt`.
+
+You can inspect the result metadata for `/run` without a reference. Reading the log requires a non-empty `ref` and raises `InvalidArgumentException` if it is missing or empty.
 
 ## Work scheduler
 
@@ -27,7 +31,7 @@ Every worker in the run can open these files, and Cron removes remaining batches
 
 `ddev start` builds a PHP 8.2 ZTS CLI with `ext-parallel`. The regular DDEV Composer, PHPUnit, and PHPStan commands use that CLI. DDEV's managed PHP-FPM service handles HTTP requests, which use the serial scheduler.
 
-The [Jenkins pipeline](.jenkins/Jenkinsfile.groovy) checks the native scheduler on Linux and Windows with the PHP 8.2 through 8.5 ZTS Farah images and `ext-parallel`. [GitHub Actions](.github/workflows/ci-tests.yml) checks the serial fallback with NTS PHP on Ubuntu (x64 and ARM64) and Windows. Both pipelines test the lowest and stable Composer dependencies.
+The [Jenkins pipeline](.jenkins/Jenkinsfile.groovy) checks the native scheduler on Linux and Windows with the PHP 8.2 through 8.6 ZTS Farah images and `ext-parallel`. [GitHub Actions](.github/workflows/ci-tests.yml) checks the serial fallback with NTS PHP on Ubuntu (x64 and ARM64) and Windows. Both pipelines test the lowest and stable Composer dependencies.
 
 ### Native backend comparison
 

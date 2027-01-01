@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [2.1.1] - 2027-01-01
+
+### Changed
+
+- Require Farah 2.1 or later in the 2.x series and Core 1.17.5 or later in the 1.x series. The `/run` builder reads Farah's sanitized arguments and still accepts direct two-argument calls.
+
+### Fixed
+
+- Keep `/run` metadata available without instructions. Reading the log with a missing or empty `ref` now raises `InvalidArgumentException` before Cron tries to read its own output as instructions.
+
 ## [2.1.0] - 2026-12-06
 
 ### Added
@@ -105,7 +115,8 @@
 - First tagged release of `slothsoft/cron`, a Farah module for PHP 7.2 with an XML instructions schema and a `/run` asset that streams job logs.
 - Include workers for file downloads, PHP commands, comics and manga, and RSS and podcast feeds.
 
-[Unreleased]: https://github.com/Faulo/slothsoft-cron/compare/2.1.0...HEAD
+[Unreleased]: https://github.com/Faulo/slothsoft-cron/compare/2.1.1...HEAD
+[2.1.1]: https://github.com/Faulo/slothsoft-cron/compare/2.1.0...2.1.1
 [2.1.0]: https://github.com/Faulo/slothsoft-cron/compare/2.0.1...2.1.0
 [2.0.1]: https://github.com/Faulo/slothsoft-cron/compare/2.0.0...2.0.1
 [2.0.0]: https://github.com/Faulo/slothsoft-cron/compare/1.0.7...2.0.0

@@ -3,6 +3,9 @@ declare(strict_types = 1);
 
 namespace Slothsoft\Cron\Work;
 
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Slothsoft\Farah\Module\Module;
 
@@ -21,11 +24,9 @@ final class WorkManagerTest extends TestCase {
         }
     }
     
-    /**
-     * @requires extension parallel
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[RequiresPhpExtension('parallel')]
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
     public function testOptingOutRunsEveryPhaseWithTheCallingRuntimeModuleRegistry(): void {
         Module::registerWithXmlManifestAndDefaultAssets('slothsoft@cron-inline-test', dirname(__DIR__, 2) . '/assets');
         $reference = 'farah://slothsoft@cron-inline-test/example-cron';

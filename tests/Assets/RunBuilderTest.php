@@ -5,6 +5,9 @@ namespace Slothsoft\Cron\Assets;
 
 use DOMDocument;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Slothsoft\Core\FileSystem;
 use Slothsoft\Core\ServerEnvironment;
@@ -18,15 +21,26 @@ final class RunBuilderTest extends TestCase {
     private const FIXTURE_REF = 'farah://slothsoft@cron-test/instructions';
     
     public function testMissingParameterException(): void {
-        $asset = $this->createMock(AssetInterface::class);
+        $asset = $this->createStub(AssetInterface::class);
         $this->expectException(InvalidArgumentException::class);
         (new RunBuilder())->buildExecutableStrategies($asset, FarahUrlArguments::createEmpty());
     }
     
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    #[TestWith([''])]
+    #[TestWith(['?ref='])]
+    public function testRunWithoutInstructionsExposesMetadataButRejectsExecution(string $query): void {
+        $url = FarahUrl::createFromReference('farah://slothsoft@cron/run' . $query);
+        $result = Module::resolveToResult($url);
+        self::assertSame('farah-slothsoft-cron-run.txt', $result->lookupFileName());
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('non-empty ref');
+        iterator_to_array($result->lookupChunkWriter()->toChunks());
+    }
+    
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
     public function testRunAssetStreamsLogsAndProducesJobOutput(): void {
         $directory = temp_dir('cron-run-test');
         ServerEnvironment::setCacheDirectory($directory);
